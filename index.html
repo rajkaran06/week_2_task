@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Notes — Accessible Accordion Component</title>
+<meta name="description" content="A reusable, accessible vanilla JavaScript accordion component.">
+
+<!-- Google Fonts: Fraunces (display serif) + IBM Plex Mono (utility) + Inter (body) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Fallback notice for users without JavaScript. Hidden automatically once JS initializes. -->
+  <noscript>
+    <div class="js-fallback-banner" role="note">
+      JavaScript is disabled. All entries below are shown fully expanded so nothing is hidden from you.
+    </div>
+  </noscript>
+
+  <header class="page-header">
+    <p class="page-header__eyebrow">FIELD GUIDE — COMPONENT NO. 01</p>
+    <h1 class="page-header__title">Accordion</h1>
+    <p class="page-header__lede">
+      A collapsible list of entries, styled like a naturalist's survey notebook.
+      Built with plain HTML, CSS, and vanilla JavaScript — no dependencies, no build step.
+    </p>
+  </header>
+
+  <main class="page-main">
+
+    <!-- ================================================================
+         ACCORDION #1 — Single-open mode (data-multiple="false")
+         Only one entry can be expanded at a time; opening one closes the rest.
+         ================================================================ -->
+    <section class="demo-block" aria-labelledby="demo1-heading">
+      <div class="demo-block__intro">
+        <h2 id="demo1-heading" class="demo-block__title">Trail Log <span class="demo-block__mode">— single-open mode</span></h2>
+        <p class="demo-block__desc">Opening an entry closes any other open entry. Use <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Home</kbd> <kbd>End</kbd> to move focus between headers, <kbd>Enter</kbd> or <kbd>Space</kbd> to toggle.</p>
+      </div>
+
+      <div class="accordion" id="accordion-trail" data-multiple="false">
+
+        <div class="accordion-item">
+          <h3 class="accordion-item__heading">
+            <button type="button"
+                    class="accordion-header"
+                    id="trail-header-1"
+                    aria-expanded="true"
+                    aria-controls="trail-panel-1">
+              <span class="accordion-header__index">01</span>
+              <span class="accordion-header__label">What should I pack for a day hike?</span>
+              <span class="accordion-header__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="accordion-panel"
+               id="trail-panel-1"
+               role="region"
+               aria-labelledby="trail-header-1">
+            <div class="accordion-panel__inner">
+              <p>Carry more water than you think you need, a layered jacket, a paper map as backup, a basic first-aid kit, and calorie-dense snacks. Tell someone your planned route and expected return time before you set out.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h3 class="accordion-item__heading">
+            <button type="button"
+                    class="accordion-header"
+                    id="trail-header-2"
+                    aria-expanded="false"
+                    aria-controls="trail-panel-2">
+              <span class="accordion-header__index">02</span>
+              <span class="accordion-header__label">How do I read a topographic map?</span>
+              <span class="accordion-header__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="accordion-panel"
+               id="trail-panel-2"
+               role="region"
+               aria-labelledby="trail-header-2"
+               hidden>
+            <div class="accordion-panel__inner">
+              <p>Contour lines that sit close together mark steep terrain; lines spaced far apart mark gentle slopes. Follow a single contour line and the elevation stays constant — that's the fastest way to trace a flat route by eye.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h3 class="accordion-item__heading">
+            <button type="button"
+                    class="accordion-header"
+                    id="trail-header-3"
+                    aria-expanded="false"
+                    aria-controls="trail-panel-3">
+              <span class="accordion-header__index">03</span>
+              <span class="accordion-header__label">What do I do if I lose the trail?</span>
+              <span class="accordion-header__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="accordion-panel"
+               id="trail-panel-3"
+               role="region"
+               aria-labelledby="trail-header-3"
+               hidden>
+            <div class="accordion-panel__inner">
+              <p>Stop moving. Retrace your last confirmed steps rather than pushing forward. If you can't relocate the trail within a few minutes, stay put, signal for attention, and conserve water and phone battery while you wait.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ACCORDION #2 — Multi-open mode (data-multiple="true")
+         Any number of entries can be expanded simultaneously.
+         ================================================================ -->
+    <section class="demo-block" aria-labelledby="demo2-heading">
+      <div class="demo-block__intro">
+        <h2 id="demo2-heading" class="demo-block__title">Specimen Notes <span class="demo-block__mode">— multi-open mode</span></h2>
+        <p class="demo-block__desc">Multiple entries can stay open at once, useful for comparing entries side by side.</p>
+      </div>
+
+      <div class="accordion" id="accordion-specimen" data-multiple="true">
+
+        <div class="accordion-item">
+          <h3 class="accordion-item__heading">
+            <button type="button"
+                    class="accordion-header"
+                    id="spec-header-1"
+                    aria-expanded="false"
+                    aria-controls="spec-panel-1">
+              <span class="accordion-header__index">A</span>
+              <span class="accordion-header__label">Douglas Fir (Pseudotsuga menziesii)</span>
+              <span class="accordion-header__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="accordion-panel"
+               id="spec-panel-1"
+               role="region"
+               aria-labelledby="spec-header-1"
+               hidden>
+            <div class="accordion-panel__inner">
+              <p>Identified by its soft, flat needles and cones with distinctive three-pointed bracts that look like a mouse's hind legs and tail tucked into each scale.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h3 class="accordion-item__heading">
+            <button type="button"
+                    class="accordion-header"
+                    id="spec-header-2"
+                    aria-expanded="false"
+                    aria-controls="spec-panel-2">
+              <span class="accordion-header__index">B</span>
+              <span class="accordion-header__label">Sword Fern (Polystichum munitum)</span>
+              <span class="accordion-header__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="accordion-panel"
+               id="spec-panel-2"
+               role="region"
+               aria-labelledby="spec-header-2"
+               hidden>
+            <div class="accordion-panel__inner">
+              <p>An evergreen fern with long, upright fronds lined with small, sword-shaped leaflets. Common in the understory of shaded, moist forests.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h3 class="accordion-item__heading">
+            <button type="button"
+                    class="accordion-header"
+                    id="spec-header-3"
+                    aria-expanded="false"
+                    aria-controls="spec-panel-3">
+              <span class="accordion-header__index">C</span>
+              <span class="accordion-header__label">Banana Slug (Ariolimax columbianus)</span>
+              <span class="accordion-header__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="accordion-panel"
+               id="spec-panel-3"
+               role="region"
+               aria-labelledby="spec-header-3"
+               hidden>
+            <div class="accordion-panel__inner">
+              <p>A large, bright yellow woodland mollusk that helps break down leaf litter into soil. Slow-moving and most active after rain.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="status-line" id="status-line" role="status" aria-live="polite"></div>
+
+  </main>
+
+  <footer class="page-footer">
+    <p>Built with vanilla HTML, CSS &amp; JavaScript — see <code>README.md</code> for usage and testing notes.</p>
+  </footer>
+
+  <script src="js/accordion.js"></script>
+</body>
+</html>
